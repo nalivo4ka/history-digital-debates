@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Исторические дебаты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ══ AUTH PAGES (navbar hidden) ══ -->
+  <div id="page-login" class="auth-page hidden">
+    <div class="auth-nb">
+      <div class="auth-nb-brand">
+        <span class="nb-icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="15" y2="21"/><line x1="16" y1="16" x2="20" y2="20"/><polyline points="9.5 17.5 21 6 21 3 18 3 6.5 14.5"/><line x1="11" y1="19" x2="9" y2="21"/><line x1="8" y1="16" x2="4" y2="20"/></svg></span>
+        <span class="nb-title">Исторические дебаты</span>
+      </div>
+      <button id="theme-btn-login" class="theme-btn">🌙</button>
+    </div>
+    <div class="auth-center">
+      <div class="auth-hero">
+        <h1>Войти</h1>
+        <p>Вернитесь к историческим дебатам</p>
+      </div>
+      <div class="auth-card">
+        <form id="form-login" novalidate>
+          <div class="field">
+            <label>Имя пользователя</label>
+            <input type="text" name="username" placeholder="your_username" autocomplete="username">
+          </div>
+          <div class="field">
+            <label>Пароль</label>
+            <input type="password" name="password" placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <div id="login-msg" class="form-msg hidden"></div>
+          <button type="submit" class="btn btn-primary btn-block">Войти →</button>
+        </form>
+        <p class="auth-switch">Нет аккаунта? <button class="link-btn" id="go-register">Зарегистрироваться</button></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-register" class="auth-page hidden">
+    <div class="auth-nb">
+      <div class="auth-nb-brand">
+        <span class="nb-icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="15" y2="21"/><line x1="16" y1="16" x2="20" y2="20"/><polyline points="9.5 17.5 21 6 21 3 18 3 6.5 14.5"/><line x1="11" y1="19" x2="9" y2="21"/><line x1="8" y1="16" x2="4" y2="20"/></svg></span>
+        <span class="nb-title">Исторические дебаты</span>
+      </div>
+      <button id="theme-btn-reg" class="theme-btn">🌙</button>
+    </div>
+    <div class="auth-center">
+      <div class="auth-hero">
+        <h1>Регистрация</h1>
+        <p>Создайте аккаунт и начните дебаты</p>
+      </div>
+      <div class="auth-card">
+        <form id="form-register" novalidate>
+          <div class="field">
+            <label>Имя пользователя</label>
+            <input type="text" name="username" placeholder="your_username" autocomplete="username">
+          </div>
+          <div class="field">
+            <label>Email <span class="opt">(необязательно)</span></label>
+            <input type="email" name="email" placeholder="user@example.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label>Пароль <span class="opt">(мин. 8 символов)</span></label>
+            <input type="password" name="password" placeholder="••••••••" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <label>Повторите пароль</label>
+            <input type="password" name="password2" placeholder="••••••••" autocomplete="new-password">
+          </div>
+          <div id="reg-msg" class="form-msg hidden"></div>
+          <button type="submit" class="btn btn-primary btn-block">Создать аккаунт →</button>
+        </form>
+        <p class="auth-switch">Уже есть аккаунт? <button class="link-btn" id="go-login">Войти</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MAIN APP ══ -->
+  <div id="main-app" class="hidden">
+
+    <!-- TOP NAVBAR -->
+    <nav id="navbar">
+      <div class="nb-left">
+        <div class="nb-brand">
+          <span class="nb-icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="15" y2="21"/><line x1="16" y1="16" x2="20" y2="20"/><polyline points="9.5 17.5 21 6 21 3 18 3 6.5 14.5"/><line x1="11" y1="19" x2="9" y2="21"/><line x1="8" y1="16" x2="4" y2="20"/></svg></span>
+          <span class="nb-title"><em>Исторические дебаты</em></span>
+        </div>
+        <div class="nb-links" id="nb-links">
+          <button class="nb-link" data-page="home">Новый диалог</button>
+          <button class="nb-link" data-page="history">История</button>
+          <button class="nb-link" data-page="catalog">Герои</button>
+          <button class="nb-link" data-page="profile">Профиль</button>
+        </div>
+      </div>
+      <div class="nb-right">
+        <div id="nb-auth-btns">
+          <button id="nb-login-btn" class="btn btn-ghost btn-sm">Войти</button>
+          <button id="nb-register-btn" class="btn btn-primary btn-sm">Регистрация</button>
+        </div>
+        <div id="nb-user-info" class="nb-user-info hidden">
+          <span id="nb-username" class="nb-username"></span>
+        </div>
+        <button id="theme-toggle" class="theme-btn" title="Переключить тему">🌙</button>
+      </div>
+    </nav>
+
+    <!-- ── HOME PAGE ── -->
+    <div id="page-home" class="page page-home hidden">
+      <div class="page-topbar">
+        <div class="dialog-title-row">
+          <span id="home-dialog-title" class="dialog-title" contenteditable="false">Новый диалог</span>
+          <button id="btn-edit-title" class="btn-icon" title="Изменить название">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+        <button id="btn-save-session" class="btn btn-secondary btn-sm">Сохранить</button>
+      </div>
+
+      <div class="slots-row">
+        <div id="slot1" class="char-slot" data-slot="1">
+          <div class="slot-empty-state">
+            <svg class="slot-person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Нажмите, чтобы<br>выбрать персонажа</span>
+          </div>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div id="slot2" class="char-slot" data-slot="2">
+          <div class="slot-empty-state">
+            <svg class="slot-person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Нажмите, чтобы<br>выбрать персонажа</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-card">
+        <div class="home-field-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>ТЕМА ДИАЛОГА</span>
+        </div>
+        <textarea id="home-topic" placeholder="Введите тему или выберите пример ниже" rows="2"></textarea>
+        <div class="topic-examples">
+          <button class="topic-chip" data-topic="1881 год: Политический террор «Народной воли» — путь к свободе или катализатор государственной реакции?"><span class="chip-year">1881</span>Террор «Народной воли» — путь к свободе или катализатор реакции?</button>
+          <button class="topic-chip" data-topic="1906 год: Аграрный вопрос — спасительная частная собственность или защита традиционной крестьянской общины?"><span class="chip-year">1906</span>Земля крестьянам — частная собственность или защита общины?</button>
+          <button class="topic-chip" data-topic="1917 год: Выход из кризиса — законная буржуазная демократия или радикальная диктатура Советов?"><span class="chip-year">1917</span>Выход из кризиса — буржуазная демократия или диктатура Советов?</button>
+          <button class="topic-chip" data-topic="1924–1927 годы: Вектор СССР — перманентная мировая революция или построение социализма в одной стране?"><span class="chip-year">1924</span>Вектор СССР — мировая революция или социализм в одной стране?</button>
+          <button class="topic-chip" data-topic="1917 год: Будущее армии — профессиональные офицеры или выборные солдатские комитеты?"><span class="chip-year">1917</span>Армия — профессиональные офицеры или выборные солдатские комитеты?</button>
+          <button class="topic-chip" data-topic="1917 год: Свобода прессы — неприкосновенна или может ограничиваться ради государства?"><span class="chip-year">1917</span>Свобода прессы — неприкосновенна или ограничима ради государства?</button>
+        </div>
+      </div>
+
+      <div class="home-bottom">
+        <button id="btn-settings-toggle" class="btn btn-secondary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Настройки
+        </button>
+        <button id="btn-start" class="btn btn-primary btn-start" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Начать диалог
+        </button>
+      </div>
+
+      <div id="settings-panel" class="settings-panel hidden">
+        <div class="settings-row">
+          <label>Сдержанность персонажа 1 <span id="temp1-val" class="settings-val">сдержанно</span></label>
+          <input type="range" id="temp1" min="0" max="2" step="0.1" value="1.0">
+          <div class="settings-range-labels"><span>сдержанно</span><span>несдержанно</span></div>
+        </div>
+        <div class="settings-row">
+          <label>Сдержанность персонажа 2 <span id="temp2-val" class="settings-val">сдержанно</span></label>
+          <input type="range" id="temp2" min="0" max="2" step="0.1" value="1.0">
+          <div class="settings-range-labels"><span>сдержанно</span><span>несдержанно</span></div>
+        </div>
+      </div>
+
+      <div id="home-err" class="form-msg error hidden"></div>
+    </div>
+
+    <!-- ── DEBATE PAGE ── -->
+    <div id="page-debate" class="page page-debate hidden">
+      <div class="debate-topbar">
+        <div class="debate-title-row">
+          <span id="debate-title-text" class="dialog-title" contenteditable="false">Диалог</span>
+          <button id="btn-edit-debate-title" class="btn-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+          <span id="debate-topic-label" class="debate-topic-label"></span>
+        </div>
+        <div id="debate-status-chip" class="status-chip hidden">✓ Завершён</div>
+      </div>
+
+      <div class="debate-chars-bar">
+        <div class="dchar dchar-left">
+          <div id="dchar1-av" class="avatar" style="width:42px;height:42px;font-size:15px;"></div>
+          <div class="dchar-info">
+            <div id="dchar1-name" class="dchar-name"></div>
+            <div id="dchar1-role" class="dchar-role"></div>
+          </div>
+        </div>
+        <div class="dchar-vs">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="15" y2="21"/><line x1="16" y1="16" x2="20" y2="20"/><polyline points="9.5 17.5 21 6 21 3 18 3 6.5 14.5"/><line x1="11" y1="19" x2="9" y2="21"/><line x1="8" y1="16" x2="4" y2="20"/></svg>
+        </div>
+        <div class="dchar dchar-right">
+          <div class="dchar-info dchar-info-r">
+            <div id="dchar2-name" class="dchar-name"></div>
+            <div id="dchar2-role" class="dchar-role"></div>
+          </div>
+          <div id="dchar2-av" class="avatar" style="width:42px;height:42px;font-size:15px;"></div>
+        </div>
+      </div>
+
+      <div id="debate-chat" class="debate-chat"></div>
+
+      <div id="debate-active-bar" class="debate-active-bar hidden">
+        <textarea id="mod-input" class="mod-textarea" placeholder="Задайте вопрос или направьте дискуссию…" rows="2"></textarea>
+        <div class="debate-ctrl-btns">
+          <button id="btn-send-mod" class="btn btn-secondary btn-sm">Отправить</button>
+          <button id="btn-send-mod-next" class="btn btn-secondary btn-sm">Отправить и продолжить</button>
+          <div class="debate-ctrl-right">
+            <button id="btn-step" class="btn btn-secondary btn-sm">⏭ Следующая реплика</button>
+            <button id="btn-play" class="btn btn-primary btn-sm">▶ Автоплей</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="debate-bottom-bar">
+        <button id="btn-to-history" class="btn btn-ghost btn-sm">← К истории</button>
+        <button id="btn-save-debate" class="btn btn-secondary btn-sm">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Сохранить
+        </button>
+        <button id="btn-new-dialog" class="btn btn-ghost btn-sm">+ Новый диалог</button>
+      </div>
+    </div>
+
+    <!-- ── HISTORY PAGE ── -->
+    <div id="page-history" class="page page-scroll hidden">
+      <div class="page-header">
+        <h1>История диалогов</h1>
+      </div>
+      <div class="history-controls">
+        <div class="history-filters">
+          <button class="filter-btn active" data-limit="50">Последние 50</button>
+          <button class="filter-btn" data-limit="30">30</button>
+          <button class="filter-btn" data-limit="20">20</button>
+        </div>
+        <input type="text" id="history-search" placeholder="Поиск по названию…" class="history-search-input">
+        <select id="history-char-filter" class="history-search-input history-char-select">
+          <option value="">Все герои</option>
+        </select>
+      </div>
+      <div id="history-list"></div>
+    </div>
+
+    <!-- ── CATALOG PAGE ── -->
+    <div id="page-catalog" class="page page-scroll hidden">
+      <div class="page-header">
+        <h1>Каталог героев</h1>
+        <p>Исторические личности</p>
+      </div>
+      <div class="catalog-search-bar">
+        <input type="text" id="catalog-search" placeholder="Поиск по имени, сфере…">
+      </div>
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </div>
+
+    <!-- ── PROFILE PAGE ── -->
+    <div id="page-profile" class="page page-scroll hidden">
+      <div class="page-header">
+        <h1>Профиль</h1>
+      </div>
+      <div id="profile-content"></div>
+    </div>
+
+  </div><!-- /main-app -->
+
+  <!-- ══ MODAL: Character Picker ══ -->
+  <div id="modal-pick" class="modal-overlay hidden" data-modal="pick">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <h2>Выбор персонажа</h2>
+        <button class="modal-close" data-close="pick">✕</button>
+      </div>
+      <div class="modal-search-row">
+        <input type="text" id="modal-pick-search" placeholder="Поиск…" class="modal-search-input">
+      </div>
+      <div id="modal-pick-grid" class="modal-pick-grid"></div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: Character Info ══ -->
+  <div id="modal-info" class="modal-overlay hidden" data-modal="info">
+    <div class="modal-box modal-info-box">
+      <div class="modal-hdr">
+        <h2 id="modal-info-title"></h2>
+        <button class="modal-close" data-close="info">✕</button>
+      </div>
+      <div id="modal-info-body" class="modal-info-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+</div><!-- /app -->
+<script src="/js/app.js"></script>
+</body>
+</html>

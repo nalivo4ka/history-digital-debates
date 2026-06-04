@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+*.pyc
+
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Database & runtime data
+/data/
+data.zip
+*.db
+*.sqlite3
+
+# Claude Code
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Original avatar sources (processed versions committed in frontend/img/avatars/)
+avatars/
+
+# PDF / documents
+*.pdf
+*.docx
+
+# Logs
+*.log
